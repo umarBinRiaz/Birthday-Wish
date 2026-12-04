@@ -1,145 +1,198 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Birthday Celebration | Umar Bin Riaz</title>
-    <link rel="stylesheet" href="./Css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>NEONVERSE | Birthday Experience</title>
 
 </head>
 
 <body>
 
-    <div class="stars"></div>
-    <canvas id="confetti"></canvas>
+<div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
 
-    <!-- ENTRY SCREEN -->
+<canvas id="universe"></canvas>
+<canvas id="celebrationCanvas"></canvas>
 
-    <section class="screen" id="entry">
+<header class="navbar">
+    <div class="logo">NEON<span>VERSE</span></div>
+    <div class="status"><i class="dot"></i> EXPERIENCE ONLINE</div>
+</header>
 
-        <div class="container">
+<main>
 
-            <div class="brand">✦ UMAR BIN RIAZ PRESENTS ✦</div>
+<!-- WELCOME -->
 
-            <div class="emoji">🎁</div>
+<section class="screen" id="welcome">
 
-            <h1 class="heading">A Special Day<br>Deserves a Special Wish</h1>
+    <div class="panel">
 
-            <p class="subtitle">
-                Every birthday has a story. Let's create a beautiful
-                celebration made especially for someone special.
+        <div class="eyebrow">A NEW EXPERIENCE BEGINS</div>
+
+        <div class="portal" onclick="openForm()">
+            <div class="portal-core">✦</div>
+        </div>
+
+        <h1 class="hero-title">
+            ENTER THE<br>
+            <span class="gradient-text">BIRTHDAY</span><br>
+            UNIVERSE.
+        </h1>
+
+        <p class="description">
+            Every person has a unique story.
+            Every birth has a special moment.
+            Let's discover yours through an extraordinary experience.
+        </p>
+
+        <button class="button" onclick="openForm()">
+            INITIALIZE EXPERIENCE ↗
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- INPUT -->
+
+<section class="screen hidden" id="inputScreen">
+
+    <div class="form-panel">
+
+        <div class="eyebrow">IDENTITY REGISTRATION</div>
+
+        <h2>Who is the star?</h2>
+
+        <p>Enter your details to unlock your personalized universe.</p>
+
+        <div class="field">
+            <label>YOUR FULL NAME</label>
+            <input type="text" id="name" placeholder="Enter your name" maxlength="45">
+        </div>
+
+        <div class="field">
+            <label>YOUR DATE OF BIRTH</label>
+            <input type="date" id="dob">
+        </div>
+
+        <button class="button full" onclick="generateBirthday()">
+            GENERATE MY UNIVERSE ✦
+        </button>
+
+        <div class="error" id="error"></div>
+
+    </div>
+
+</section>
+
+
+<!-- RESULT -->
+
+<section class="screen hidden" id="resultScreen">
+
+    <div class="result">
+
+        <div class="small-label">YOUR PERSONALIZED UNIVERSE</div>
+
+        <h1 class="gradient-text">
+            HAPPY BIRTHDAY
+        </h1>
+
+        <h1 id="resultName"></h1>
+
+        <div class="age-display">
+            <div class="age-number" id="years">00</div>
+            <p>YEARS OF YOUR JOURNEY</p>
+        </div>
+
+        <div class="age-details" id="ageDetails"></div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <strong id="weekday">MONDAY</strong>
+                <span>BIRTH WEEKDAY</span>
+            </div>
+
+            <div class="stat">
+                <strong id="birthYear">2000</strong>
+                <span>YEAR OF BIRTH</span>
+            </div>
+
+            <div class="stat">
+                <strong id="daysAlive">000</strong>
+                <span>DAYS LIVED</span>
+            </div>
+
+        </div>
+
+        <div class="countdown">
+            <strong id="countdown">00 Days</strong>
+            <span>UNTIL YOUR NEXT BIRTHDAY</span>
+        </div>
+
+        <div class="gift-area">
+
+            <div class="small-label">A SURPRISE IS WAITING</div>
+
+            <div class="gift" id="gift" onclick="openGift()">
+                🎁
+            </div>
+
+            <div class="gift-hint" id="giftHint">
+                TAP TO UNLOCK YOUR SURPRISE
+            </div>
+
+        </div>
+
+        <div class="message hidden" id="message">
+
+            <div class="small-label">A PERSONAL MESSAGE</div>
+
+            <h2>To Someone Special ✦</h2>
+
+            <p id="wish"></p>
+
+            <p class="signature">
+                FROM UMAR BIN RIAZ
             </p>
 
-            <div class="form-card">
+        </div>
 
-                <label for="personName">What is their beautiful name?</label>
-                <input type="text" id="personName" placeholder="Enter birthday person's name" maxlength="45"
-                    autocomplete="name">
+        <div class="controls">
 
-                <label for="birthDate">When were they born?</label>
-                <input type="date" id="birthDate">
+            <button class="button" onclick="shareBirthday()">
+                SHARE EXPERIENCE ↗
+            </button>
 
-                <button class="btn primary" onclick="startCelebration()">
-                    Create Birthday Surprise ✨
-                </button>
+            <button class="button outline" onclick="copyBirthday()">
+                COPY WISH
+            </button>
 
-                <div class="error" id="error"></div>
-
-            </div>
-
-            <div class="footer">MADE WITH GOOD WISHES · UMAR BIN RIAZ</div>
+            <button class="button outline" onclick="restart()">
+                RESTART ↻
+            </button>
 
         </div>
-    </section>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+    DESIGNED WITH GOOD WISHES · UMAR BIN RIAZ · NEONVERSE
+</footer>
 
 
-    <!-- CELEBRATION SCREEN -->
-
-    <section class="screen hidden" id="celebration">
-
-        <div class="container celebration">
-
-            <div class="tag">✦ TODAY IS ALL ABOUT YOU ✦</div>
-
-            <h1 class="heading" style="margin-top:25px">
-                Happy Birthday!
-            </h1>
-
-            <div class="name" id="displayName">Someone Special</div>
-
-            <div class="age" id="displayAge">0</div>
-            <div class="age-label">YEARS OF AMAZINGNESS</div>
-
-            <div class="info-grid">
-
-                <div class="info-box">
-                    <strong id="birthDay">Monday</strong>
-                    <span>DAY YOU WERE BORN</span>
-                </div>
-
-                <div class="info-box">
-                    <strong id="birthYear">2000</strong>
-                    <span>BIRTH YEAR</span>
-                </div>
-
-                <div class="info-box">
-                    <strong id="lifeDays">0</strong>
-                    <span>DAYS ALIVE</span>
-                </div>
-
-            </div>
-
-            <div class="wish-card">
-
-                <h2>A Wish Just For You 💫</h2>
-
-                <p id="wishText">
-                    May your life always be filled with happiness.
-                </p>
-
-                <div class="cake" id="cake" onclick="blowCandles()">
-                    🎂
-                </div>
-
-                <p id="cakeMessage" style="color:#ffd477">
-                    Tap the cake to blow out the candles!
-                </p>
-
-                <div class="signature">
-                    WITH BEST WISHES,<br>
-                    UMAR BIN RIAZ
-                </div>
-
-            </div>
-
-            <div class="controls">
-
-                <button class="btn primary" onclick="shareWish()">
-                    Share Your Wish ↗
-                </button>
-
-                <button class="btn secondary" onclick="copyWish()">
-                    Copy Wish
-                </button>
-
-                <button class="btn secondary" onclick="restart()">
-                    New Birthday
-                </button>
-
-            </div>
-
-            <div class="footer">
-                THIS MOMENT IS YOURS · KEEP SHINING ✨
-            </div>
-
-        </div>
-    </section>
-
-
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 
 </body>
-
 </html>
