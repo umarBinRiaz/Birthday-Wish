@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Celebration | Umar Bin Riaz</title>
+    <link rel="stylesheet" href="./Css/style.css">
+
+</head>
+
+<body>
+
+    <div class="stars"></div>
+    <canvas id="confetti"></canvas>
+
+    <!-- ENTRY SCREEN -->
+
+    <section class="screen" id="entry">
+
+        <div class="container">
+
+            <div class="brand">✦ UMAR BIN RIAZ PRESENTS ✦</div>
+
+            <div class="emoji">🎁</div>
+
+            <h1 class="heading">A Special Day<br>Deserves a Special Wish</h1>
+
+            <p class="subtitle">
+                Every birthday has a story. Let's create a beautiful
+                celebration made especially for someone special.
+            </p>
+
+            <div class="form-card">
+
+                <label for="personName">What is their beautiful name?</label>
+                <input type="text" id="personName" placeholder="Enter birthday person's name" maxlength="45"
+                    autocomplete="name">
+
+                <label for="birthDate">When were they born?</label>
+                <input type="date" id="birthDate">
+
+                <button class="btn primary" onclick="startCelebration()">
+                    Create Birthday Surprise ✨
+                </button>
+
+                <div class="error" id="error"></div>
+
+            </div>
+
+            <div class="footer">MADE WITH GOOD WISHES · UMAR BIN RIAZ</div>
+
+        </div>
+    </section>
+
+
+    <!-- CELEBRATION SCREEN -->
+
+    <section class="screen hidden" id="celebration">
+
+        <div class="container celebration">
+
+            <div class="tag">✦ TODAY IS ALL ABOUT YOU ✦</div>
+
+            <h1 class="heading" style="margin-top:25px">
+                Happy Birthday!
+            </h1>
+
+            <div class="name" id="displayName">Someone Special</div>
+
+            <div class="age" id="displayAge">0</div>
+            <div class="age-label">YEARS OF AMAZINGNESS</div>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <strong id="birthDay">Monday</strong>
+                    <span>DAY YOU WERE BORN</span>
+                </div>
+
+                <div class="info-box">
+                    <strong id="birthYear">2000</strong>
+                    <span>BIRTH YEAR</span>
+                </div>
+
+                <div class="info-box">
+                    <strong id="lifeDays">0</strong>
+                    <span>DAYS ALIVE</span>
+                </div>
+
+            </div>
+
+            <div class="wish-card">
+
+                <h2>A Wish Just For You 💫</h2>
+
+                <p id="wishText">
+                    May your life always be filled with happiness.
+                </p>
+
+                <div class="cake" id="cake" onclick="blowCandles()">
+                    🎂
+                </div>
+
+                <p id="cakeMessage" style="color:#ffd477">
+                    Tap the cake to blow out the candles!
+                </p>
+
+                <div class="signature">
+                    WITH BEST WISHES,<br>
+                    UMAR BIN RIAZ
+                </div>
+
+            </div>
+
+            <div class="controls">
+
+                <button class="btn primary" onclick="shareWish()">
+                    Share Your Wish ↗
+                </button>
+
+                <button class="btn secondary" onclick="copyWish()">
+                    Copy Wish
+                </button>
+
+                <button class="btn secondary" onclick="restart()">
+                    New Birthday
+                </button>
+
+            </div>
+
+            <div class="footer">
+                THIS MOMENT IS YOURS · KEEP SHINING ✨
+            </div>
+
+        </div>
+    </section>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
